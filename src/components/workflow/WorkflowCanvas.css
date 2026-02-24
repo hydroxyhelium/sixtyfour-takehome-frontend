@@ -1,0 +1,193 @@
+.workflow-canvas {
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    overflow-y: auto;
+    transition: background-color 0.2s ease;
+    display: flex;
+    justify-content: center;
+}
+
+.workflow-canvas.is-drag-over {
+    background-color: rgba(99, 102, 241, 0.05);
+    /* Highlight droppable area */
+}
+
+.workflow-canvas__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.workflow-canvas__empty-state .empty-icon {
+    margin-bottom: 1rem;
+    opacity: 0.5;
+    color: var(--text-primary);
+}
+
+.workflow-canvas__empty-state h3 {
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+    font-weight: 600;
+}
+
+.workflow-canvas__flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem 0;
+}
+
+.flow-start-node,
+.flow-end-node {
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-accent);
+    border: 1px dashed var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 2;
+}
+
+.canvas-block-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+.canvas-block-wrapper.is-dragging {
+    opacity: 0.5;
+    z-index: 50;
+}
+
+/* Vertical lines connecting blocks */
+.canvas-block__connecting-line {
+    width: 2px;
+    height: 24px;
+    background: var(--border-subtle);
+}
+
+.canvas-block {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+    background-color: var(--bg-secondary);
+}
+
+.canvas-block__drag-handle {
+    cursor: grab;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    margin-left: -0.5rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.canvas-block__drag-handle:hover {
+    background-color: var(--bg-accent);
+    color: var(--text-primary);
+}
+
+.canvas-block__drag-handle:active {
+    cursor: grabbing;
+}
+
+.canvas-block__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.canvas-block__content {
+    flex: 1;
+}
+
+.canvas-block__content h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.canvas-block__content p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+.canvas-block__actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-accent);
+    color: var(--text-primary);
+}
+
+.icon-btn.danger:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: var(--color-error);
+}
+
+/* Theme Colors for Canvas Icons (Matches Sidebar) */
+.theme-blue .canvas-block__icon {
+    color: #3b82f6;
+    background-color: rgba(59, 130, 246, 0.15);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+}
+
+.theme-orange .canvas-block__icon {
+    color: #f97316;
+    background-color: rgba(249, 115, 22, 0.15);
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.1);
+}
+
+.theme-purple .canvas-block__icon {
+    color: #a855f7;
+    background-color: rgba(168, 85, 247, 0.15);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+}
+
+.theme-pink .canvas-block__icon {
+    color: #ec4899;
+    background-color: rgba(236, 72, 153, 0.15);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.1);
+}
+
+.theme-green .canvas-block__icon {
+    color: #22c55e;
+    background-color: rgba(34, 197, 94, 0.15);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.1);
+}

@@ -1,0 +1,69 @@
+.draggable-block-wrapper {
+    margin-bottom: 0.75rem;
+    cursor: grab;
+    touch-action: none;
+}
+
+.draggable-block-wrapper.is-dragging {
+    cursor: grabbing;
+    opacity: 0.5;
+}
+
+.draggable-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+    background-color: var(--bg-accent);
+}
+
+.draggable-block__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+}
+
+.draggable-block__content h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.draggable-block__content p {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.2;
+}
+
+/* Theme Colors */
+.theme-blue .draggable-block__icon {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #3b82f6;
+}
+
+.theme-orange .draggable-block__icon {
+    background-color: rgba(249, 115, 22, 0.15);
+    color: #f97316;
+}
+
+.theme-purple .draggable-block__icon {
+    background-color: rgba(168, 85, 247, 0.15);
+    color: #a855f7;
+}
+
+.theme-pink .draggable-block__icon {
+    background-color: rgba(236, 72, 153, 0.15);
+    color: #ec4899;
+}
+
+.theme-green .draggable-block__icon {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
